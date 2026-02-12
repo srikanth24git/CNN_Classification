@@ -1,0 +1,134 @@
+{
+  "project_metadata": {
+    "project_name": "Cat vs Dog CNN Web Classifier",
+    "version": "1.1.0",
+    "author": "Srikanth Kandlapally",
+    "dataset_type": "CSV-based image arrays",
+    "model_type": "Convolutional Neural Network (CNN)"
+  },
+
+  "dataset_specification": {
+    "training_data": {
+      "input_file": "input.csv",
+      "label_file": "labels.csv",
+      "input_shape": [30000],
+      "image_dimension": [100, 100, 3],
+      "label_encoding": {
+        "0": "Cat",
+        "1": "Dog"
+      },
+      "note": "Large training CSV (~1.5GB) used only during model training"
+    },
+    "testing_data": {
+      "input_file": "input_test.csv",
+      "label_file": "labels_test.csv",
+      "samples": 399
+    }
+  },
+
+  "problem_statement": {
+    "description": "Build a playful and interactive web application that classifies user-uploaded images as Cat, Dog, or Neither using a pre-trained CNN model trained on CSV-based image arrays."
+  },
+
+  "objectives": {
+    "primary": "Accurate classification of cat and dog images",
+    "secondary": [
+      "Detect and reject irrelevant images",
+      "Provide real-time predictions",
+      "Present results in a playful UI"
+    ]
+  },
+
+  "machine_learning_pipeline": {
+    "training_phase": {
+      "data_loading": "Load CSV files into NumPy arrays",
+      "reshaping": "Reshape flat vectors into (100,100,3)",
+      "normalization": "Scale pixel values to range [0,1]",
+      "train_test_split": "Predefined using test CSV files"
+    },
+    "model_architecture": {
+      "layers": [
+        "Conv2D",
+        "MaxPooling2D",
+        "Conv2D",
+        "MaxPooling2D",
+        "Flatten",
+        "Dense",
+        "Dropout",
+        "Dense (Sigmoid)"
+      ]
+    },
+    "output_logic": {
+      "sigmoid_threshold": {
+        "<0.4": "Cat",
+        ">0.6": "Dog",
+        "otherwise": "Neither"
+      }
+    }
+  },
+
+  "web_application_architecture": {
+    "frontend": {
+      "features": [
+        "Image upload",
+        "Preview image",
+        "Animated loading indicator",
+        "Playful prediction messages"
+      ],
+      "design_theme": "Fun, colorful, beginner-friendly"
+    },
+    "backend": {
+      "framework": "Flask",
+      "model_loading": "Pre-trained CNN (.h5)",
+      "image_processing": [
+        "Read image",
+        "Resize to 100x100",
+        "Flatten",
+        "Normalize",
+        "Predict"
+      ]
+    }
+  },
+
+  "api_endpoints": {
+    "/": {
+      "method": "GET",
+      "description": "Render homepage"
+    },
+    "/predict": {
+      "method": "POST",
+      "description": "Accept image, preprocess, and return prediction"
+    }
+  },
+
+  "non_functional_requirements": {
+    "performance": {
+      "max_response_time_seconds": 3
+    },
+    "scalability": "Supports multiple concurrent users",
+    "security": [
+      "File type validation",
+      "Max upload size restriction"
+    ]
+  },
+
+  "deployment_plan": {
+    "local": "Flask development server",
+    "production": [
+      "Gunicorn",
+      "Docker (optional)",
+      "Cloud deployment"
+    ]
+  },
+
+  "constraints": {
+    "training_data_size": "Large CSV cannot be uploaded to web app",
+    "inference_mode": "Only trained model used in production"
+  },
+
+  "success_metrics": {
+    "model_accuracy": ">= 85%",
+    "prediction_latency": "< 3 seconds",
+    "user_experience": "Clear, playful, responsive"
+  }
+}
